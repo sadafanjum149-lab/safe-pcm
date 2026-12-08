@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f8f9ff" />
+  <title>PCM Smart Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 9999px;
+      --transition: 0.22s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* Material You Dynamic Palettes - Light */
+    [data-theme="light"][data-palette="blue"] {
+      --bg: #f8f9ff;
+      --surface: #ffffff;
+      --surface-var: #eef1fa;
+      --surface-high: #e4e8f4;
+      --text: #191c20;
+      --text-muted: #5c6370;
+      --primary: #1a56db;
+      --on-primary: #ffffff;
+      --primary-container: #d8e2ff;
+      --on-primary-container: #001a41;
+      --secondary-container: #dfe4f3;
+      --outline: #d2d7e5;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --err: #b3261e;
+      --err-bg: #fce8e6;
+      --phy-bg: #e8f0fe; --phy-fg: #1967d2;
+      --che-bg: #e6f4ea; --che-fg: #137333;
+      --mat-bg: #f3e8fd; --mat-fg: #7627bb;
+    }
+
+    [data-theme="light"][data-palette="sage"] {
+      --bg: #f6faf6;
+      --surface: #ffffff;
+      --surface-var: #e9f2ea;
+      --surface-high: #dde9df;
+      --text: #181d18;
+      --text-muted: #556358;
+      --primary: #256c44;
+      --on-primary: #ffffff;
+      --primary-container: #c5f0d4;
+      --on-primary-container: #002110;
+      --secondary-container: #d8e8dc;
+      --outline: #cddbce;
+      --ok: #137333; --ok-bg: #e6f4ea;
+      --err: #b3261e; --err-bg: #fce8e6;
+      --phy-bg: #e4f2f8; --phy-fg: #0b6b8a;
+      --che-bg: #e3f5e8; --che-fg: #1b6e3c;
+      --mat-bg: #f4ecdc; --mat-fg: #8c5a00;
+    }
+
+    [data-theme="light"][data-palette="lilac"] {
+      --bg: #fbf8ff;
+      --surface: #ffffff;
+      --surface-var: #f1ebfa;
+      --surface-high: #e8dff5;
+      --text: #1d1a22;
+      --text-muted: #625b6e;
+      --primary: #6750a4;
+      --on-primary: #ffffff;
+      --primary-container: #eaddff;
+      --on-primary-container: #21005d;
+      --secondary-container: #e8def8;
+      --outline: #d8cee8;
+      --ok: #137333; --ok-bg: #e6f4ea;
+      --err: #b3261e; --err-bg: #fce8e6;
+      --phy-bg: #e8eafe; --phy-fg: #3b4cc0;
+      --che-bg: #e4f5ec; --che-fg: #16794b;
+      --mat-bg: #f6e7fb; --mat-fg: #8b28a8;
+    }
+
+    [data-theme="light"][data-palette="clay"] {
+      --bg: #fff8f5;
+      --surface: #ffffff;
+      --surface-var: #f7ece6;
+      --surface-high: #efe0d8;
+      --text: #221a16;
+      --text-muted: #6b5b53;
+      --primary: #9c4320;
+      --on-primary: #ffffff;
+      --primary-container: #ffdbcd;
+      --on-primary-container: #380d00;
+      --secondary-container: #f4ded5;
+      --outline: #e2cfc6;
+      --ok: #137333; --ok-bg: #e6f4ea;
+      --err: #b3261e; --err-bg: #fce8e6;
+      --phy-bg: #e8effa; --phy-fg: #2659a8;
+      --che-bg: #e7f3ea; --che-fg: #1e6e3e;
+      --mat-bg: #fdece2; --mat-fg: #a3471c;
+    }
+
+    /* Material You Dynamic Palettes - Dark */
+    [data-theme="dark"][data-palette="blue"] {
+      --bg: #111318;
+      --surface: #1b1e25;
+      --surface-var: #252934;
+      --surface-high: #2e3340;
+      --text: #e3e6ee;
+      --text-muted: #9da4b4;
+      --primary: #adc6ff;
+      --on-primary: #002e69;
+      --primary-container: #1d438a;
+      --on-primary-container: #d8e2ff;
+      --secondary-container: #2c3345;
+      --outline: #383e4d;
+      --ok: #81c995; --ok-bg: #163320;
+      --err: #f28b82; --err-bg: #3b1c1a;
+      --phy-bg: #1a2842; --phy-fg: #8ab4f8;
+      --che-bg: #163022; --che-fg: #81c995;
+      --mat-bg: #2c1e3b; --mat-fg: #d7aefb;
+    }
+
+    [data-theme="dark"][data-palette="sage"] {
+      --bg: #101511;
+      --surface: #19201b;
+      --surface-var: #222c25;
+      --surface-high: #2b372f;
+      --text: #e1e8e2;
+      --text-muted: #99a89c;
+      --primary: #8dd6a8;
+      --on-primary: #00381e;
+      --primary-container: #125230;
+      --on-primary-container: #c5f0d4;
+      --secondary-container: #28382d;
+      --outline: #36453a;
+      --ok: #81c995; --ok-bg: #163320;
+      --err: #f28b82; --err-bg: #3b1c1a;
+      --phy-bg: #162a33; --phy-fg: #7dd3ec;
+      --che-bg: #173222; --che-fg: #8dd6a8;
+      --mat-bg: #332917; --mat-fg: #f0c97a;
+    }
+
+    [data-theme="dark"][data-palette="lilac"] {
+      --bg: #141218;
+      --surface: #1e1b24;
+      --surface-var: #292532;
+      --surface-high: #332e3e;
+      --text: #e7e1ee;
+      --text-muted: #a69eb3;
+      --primary: #d0bcff;
+      --on-primary: #381e72;
+      --primary-container: #4f378b;
+      --on-primary-container: #eaddff;
+      --secondary-container: #362e45;
+      --outline: #443d52;
+      --ok: #81c995; --ok-bg: #163320;
+      --err: #f28b82; --err-bg: #3b1c1a;
+      --phy-bg: #1f2442; --phy-fg: #a2b2ff;
+      --che-bg: #173024; --che-fg: #84d6a8;
+      --mat-bg: #331e3d; --mat-fg: #e2a8f7;
+    }
+
+    [data-theme="dark"][data-palette="clay"] {
+      --bg: #181210;
+      --surface: #241c19;
+      --surface-var: #302521;
+      --surface-high: #3b2e29;
+      --text: #efe2dc;
+      --text-muted: #b39f96;
+      --primary: #ffb599;
+      --on-primary: #5b1b00;
+      --primary-container: #7d2e0f;
+      --on-primary-container: #ffdbcd;
+      --secondary-container: #402f29;
+      --outline: #4f3d36;
+      --ok: #81c995; --ok-bg: #163320;
+      --err: #f28b82; --err-bg: #3b1c1a;
+      --phy-bg: #1b273d; --phy-fg: #93b8f5;
+      --che-bg: #173021; --che-fg: #84cf9c;
+      --mat-bg: #3d2419; --mat-fg: #ffb599;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    svg.icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Pixel Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+    }
+
+    .search-pill {
+      flex: 1;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-var);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      font-family: inherit;
+    }
+    .search-pill:active { transform: scale(0.98); background: var(--surface-high); }
+    .search-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-var);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Palette Popover */
+    .palette-menu {
+      position: absolute;
+      top: 64px;
+      right: 16px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: none;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+      z-index: 60;
+    }
+    .palette-menu.open { display: flex; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .swatch.active { border-color: var(--text); transform: scale(1.08); }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 4px 16px 96px;
+    }
+
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Pixel At a Glance */
+    .glance-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--outline);
+    }
+    .glance-date { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
+    .glance-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+    .glance-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .ring-wrap { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 64px; height: 64px; }
+    .ring-bg { fill: none; stroke: var(--surface-var); stroke-width: 6; }
+    .ring-fg { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-label {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; color: var(--primary);
+    }
+
+    /* Focus Timer Pill Card */
+    .focus-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .focus-meta { font-size: 12px; font-weight: 600; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .focus-time { font-family: var(--font-mono); font-size: 26px; font-weight: 700; margin-top: 2px; }
+    .focus-actions { display: flex; gap: 8px; }
+    .tonal-btn {
+      height: 40px; padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: inherit; font-weight: 600; font-size: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: var(--transition);
+    }
+    .tonal-btn:active { transform: scale(0.95); }
+    .tonal-btn.ghost {
+      background: rgba(255,255,255,0.28);
+      color: var(--on-primary-container);
+      padding: 0 12px;
+    }
+    [data-theme="dark"] .tonal-btn.ghost { background: rgba(0,0,0,0.28); }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+    }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .section-head {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 18px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .subj-card {
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    .subj-card:active { transform: scale(0.96); }
+    .subj-card.phy { background: var(--phy-bg); color: var(--phy-fg); }
+    .subj-card.che { background: var(--che-bg); color: var(--che-fg); }
+    .subj-card.mat { background: var(--mat-bg); color: var(--mat-fg); }
+    .subj-name { font-size: 14px; font-weight: 700; }
+    .subj-cnt { font-size: 12px; opacity: 0.85; }
+
+    /* Quick Action Banners */
+    .action-list { display: flex; flex-direction: column; gap: 10px; }
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .action-card:active { transform: scale(0.98); background: var(--surface-var); }
+    .action-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .action-info { flex: 1; }
+    .action-title { font-size: 15px; font-weight: 700; }
+    .action-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+
+    /* Formula Cards */
+    .formula-list { display: flex; flex-direction: column; gap: 10px; }
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: var(--transition);
+    }
+    .formula-card.mastered { border-color: var(--ok); }
+    .formula-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .formula-name { font-size: 15px; font-weight: 700; }
+    .formula-tag {
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: var(--radius-pill);
+      background: var(--surface-var); color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .formula-eq {
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-var);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .formula-note { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+    .formula-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .master-btn {
+      height: 34px; padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer;
+    }
+    .master-btn.done {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: transparent;
+    }
+
+    /* Match Game Lobby + Board */
+    .lobby-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .lobby-badge {
+      width: 64px; height: 64px;
+      border-radius: 22px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid; place-items: center;
+      margin: 0 auto 14px;
+    }
+    .lobby-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .lobby-desc { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
+    .lobby-rules {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 22px;
+    }
+    .rule-box {
+      background: var(--surface-var);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      font-size: 12px;
+    }
+    .rule-box strong { display: block; font-size: 15px; color: var(--primary); margin-bottom: 2px; }
+
+    .primary-cta {
+      width: 100%;
+      height: 52px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .primary-cta:active { transform: scale(0.98); }
+
+    .secondary-cta {
+      width: 100%;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .match-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .hud-item { text-align: center; }
+    .hud-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+    .hud-val { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--primary); }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-tile {
+      min-height: 66px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--outline);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .match-tile.eq { font-family: var(--font-mono); font-size: 14px; }
+    .match-tile.selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: scale(1.02);
+    }
+    .match-tile.matched {
+      border-color: transparent;
+      background: var(--ok-bg);
+      color: var(--ok);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .match-tile.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+      animation: shake 0.32s ease;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .quiz-progress-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-var);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .quiz-q { font-size: 17px; font-weight: 700; line-height: 1.45; margin-bottom: 16px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-opt {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--outline);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .quiz-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+    .quiz-exp {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-var);
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+    }
+    .quiz-exp.show { display: block; }
+
+    /* Progress & Badges */
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .bar-track {
+      height: 8px; border-radius: 99px;
+      background: var(--surface-var);
+      margin-top: 8px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.4s; }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .badge-item {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0.45;
+    }
+    .badge-item.unlocked { opacity: 1; border-color: var(--primary); }
+    .badge-ico {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .badge-name { font-size: 13px; font-weight: 700; }
+    .badge-req { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Material 3 Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--outline);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 45;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .nav-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+    .nav-btn.active { color: var(--text); }
+    .nav-btn.active .nav-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Quick Search Full-Screen Sheet */
+    .search-sheet {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .search-sheet.open { display: flex; }
+    .sheet-head {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--outline);
+    }
+    .sheet-input {
+      flex: 1;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .sheet-results {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Pixel Top Bar -->
+    <header class="top-bar">
+      <button class="search-pill" id="openSearchBtn" aria-label="Search formulas">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span>Search formulas, SI units...</span>
+      </button>
+      <button class="icon-btn" id="paletteBtn" title="Dynamic Color">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+    </header>
+
+    <div class="palette-menu" id="paletteMenu">
+      <button class="swatch active" data-p="blue" style="background:#1a56db" aria-label="Blue"></button>
+      <button class="swatch" data-p="sage" style="background:#256c44" aria-label="Sage"></button>
+      <button class="swatch" data-p="lilac" style="background:#6750a4" aria-label="Lilac"></button>
+      <button class="swatch" data-p="clay" style="background:#9c4320" aria-label="Clay"></button>
+    </div>
+
+    <main class="main">
+      <!-- HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="glance-card">
+          <div>
+            <div class="glance-date" id="todayDate">Tuesday, Dec 8</div>
+            <div class="glance-title">Ready to Study</div>
+            <div class="glance-sub" id="glanceSub">0 of 36 NCERT formulas mastered</div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 64 64">
+              <circle class="ring-bg" cx="32" cy="32" r="26" />
+              <circle class="ring-fg" id="goalRing" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
+            </svg>
+            <div class="ring-label" id="goalPct">0%</div>
+          </div>
+        </div>
+
+        <div class="focus-card">
+          <div>
+            <div class="focus-meta">Focus Timer</div>
+            <div class="focus-time" id="focusDisplay">25:00</div>
+          </div>
+          <div class="focus-actions">
+            <button class="tonal-btn" id="focusToggleBtn">
+              <svg class="icon" id="focusPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span id="focusBtnText">Start</span>
+            </button>
+            <button class="tonal-btn ghost" id="focusResetBtn" aria-label="Reset Timer">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-tile">
+            <div class="stat-val" id="homeXp">0</div>
+            <div class="stat-lbl">Total XP</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="homeMastered">0/36</div>
+            <div class="stat-lbl">Mastered</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="homeAcc">0%</div>
+            <div class="stat-lbl">Quiz Acc.</div>
+          </div>
+        </div>
+
+        <div class="section-head"><span>Subjects</span></div>
+        <div class="subject-grid">
+          <button class="subj-card phy" onclick="openSubjectFormulas('Physics')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4z"/></svg>
+            <div>
+              <div class="subj-name">Physics</div>
+              <div class="subj-cnt">12 formulas</div>
+            </div>
+          </button>
+          <button class="subj-card che" onclick="openSubjectFormulas('Chemistry')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M19.8 18.4 14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
+            <div>
+              <div class="subj-name">Chemistry</div>
+              <div class="subj-cnt">12 formulas</div>
+            </div>
+          </button>
+          <button class="subj-card mat" onclick="openSubjectFormulas('Maths')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"/></svg>
+            <div>
+              <div class="subj-name">Maths</div>
+              <div class="subj-cnt">12 formulas</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="section-head"><span>Interactive Modes</span></div>
+        <div class="action-list">
+          <button class="action-card" onclick="switchTab('match')">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+            </div>
+            <div class="action-info">
+              <div class="action-title">Formula Matching Game</div>
+              <div class="action-desc">Pair equations with names to build streaks</div>
+            </div>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+          </button>
+
+          <button class="action-card" onclick="switchTab('quiz')">
+            <div class="action-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5.99 13c-.59 0-1.05-.47-1.05-1.05 0-.59.47-1.04 1.05-1.04.59 0 1.04.45 1.04 1.04-.01.58-.45 1.05-1.04 1.05zm2.5-6.17c-.63.93-1.23 1.21-1.56 1.81-.13.24-.18.4-.18 1.18h-1.52c0-.41-.06-1.08.26-1.65.41-.73 1.18-1.16 1.63-1.8.48-.68.21-1.94-1.14-1.94-.88 0-1.32.67-1.5 1.23l-1.37-.57C11.51 5.96 12.52 5 13.99 5c1.23 0 2.08.56 2.51 1.26.37.6.58 1.73.01 2.57z"/></svg>
+            </div>
+            <div class="action-info">
+              <div class="action-title">10-Question Practice Quiz</div>
+              <div class="action-desc">NCERT MCQs with instant concept solutions</div>
+            </div>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- FORMULAS VIEW -->
+      <section class="view" id="view-formulas">
+        <div class="chip-row" id="formulaChips">
+          <button class="chip active" data-subj="All">All (36)</button>
+          <button class="chip" data-subj="Physics">Physics</button>
+          <button class="chip" data-subj="Chemistry">Chemistry</button>
+          <button class="chip" data-subj="Maths">Maths</button>
+        </div>
+        <div class="formula-list" id="formulaList"></div>
+      </section>
+
+      <!-- MATCH VIEW (Updated with Start Lobby + Start Button) -->
+      <section class="view" id="view-match">
+        <div class="chip-row" id="matchChips">
+          <button class="chip active" data-mode="Mixed">Mixed PCM</button>
+          <button class="chip" data-mode="Physics">Physics</button>
+          <button class="chip" data-mode="Chemistry">Chemistry</button>
+          <button class="chip" data-mode="Maths">Maths</button>
+        </div>
+
+        <!-- State 1: Start Lobby (Default when clicking Match tab) -->
+        <div id="matchLobby" class="lobby-card">
+          <div class="lobby-badge">
+            <svg class="icon" style="width:32px;height:32px" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+          </div>
+          <div class="lobby-title">Formula Matching Game</div>
+          <div class="lobby-desc" id="lobbyModeDesc">Match 6 formulas from Mixed PCM with their correct names. Timer starts only when you press Start.</div>
+          <div class="lobby-rules">
+            <div class="rule-box"><strong>6 Pairs</strong>Per round</div>
+            <div class="rule-box"><strong id="bestMatchScore">0</strong>Best Score</div>
+            <div class="rule-box"><strong>+XP</strong>Combo Bonus</div>
+          </div>
+          <button class="primary-cta" id="startMatchBtn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Start Game
+          </button>
+        </div>
+
+        <!-- State 2: Active Game Board -->
+        <div id="matchActive" style="display:none">
+          <div class="match-hud">
+            <div class="hud-item">
+              <div class="hud-lbl">Time</div>
+              <div class="hud-val" id="matchTimer">00:00</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-lbl">Score</div>
+              <div class="hud-val" id="matchScore">0</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-lbl">Combo</div>
+              <div class="hud-val" id="matchCombo">x1</div>
+            </div>
+            <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound" style="width:36px;height:36px">
+              <svg class="icon" id="soundIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </button>
+          </div>
+          <div class="match-board">
+            <div class="match-col" id="matchLeft"></div>
+            <div class="match-col" id="matchRight"></div>
+          </div>
+          <button class="secondary-cta" id="exitMatchBtn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            Stop &amp; Back
+          </button>
+        </div>
+
+        <!-- State 3: Match Result -->
+        <div id="matchResult" class="lobby-card" style="display:none">
+          <div class="lobby-badge">
+            <svg class="icon" style="width:32px;height:32px" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div class="lobby-title">Round Complete</div>
+          <div class="lobby-desc" id="matchResultMsg">Great speed and accuracy!</div>
+          <div class="lobby-rules">
+            <div class="rule-box"><strong id="resTime">0s</strong>Time</div>
+            <div class="rule-box"><strong id="resScore">0</strong>Score</div>
+            <div class="rule-box"><strong id="resXp">+0</strong>XP Earned</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="primary-cta" id="playAgainMatchBtn">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+              Play Again
+            </button>
+            <button class="secondary-cta" id="backToLobbyBtn">Change Mode</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ VIEW -->
+      <section class="view" id="view-quiz">
+        <div id="quizLobby" class="lobby-card">
+          <div class="lobby-badge">
+            <svg class="icon" style="width:32px;height:32px" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="lobby-title">PCM Practice Quiz</div>
+          <div class="lobby-desc">10 NCERT concept questions covering Physics, Chemistry, and Maths with instant solutions.</div>
+          <button class="primary-cta" id="startQuizBtn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Start Quiz
+          </button>
+        </div>
+
+        <div id="quizActive" class="quiz-card" style="display:none">
+          <div class="section-head" style="margin-top:0">
+            <span id="quizCounter">Question 1 of 10</span>
+            <span id="quizSubjTag" class="formula-tag">Physics</span>
+          </div>
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgFill" style="width:10%"></div></div>
+          <div class="quiz-q" id="quizQ"></div>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-exp" id="quizExp"></div>
+          <button class="primary-cta" id="quizNextBtn" style="margin-top:16px;display:none">Next Question</button>
+        </div>
+
+        <div id="quizResult" class="lobby-card" style="display:none">
+          <div class="lobby-badge" style="font-size:24px;font-weight:700" id="quizGrade">A+</div>
+          <div class="lobby-title" id="quizScoreTitle">8 / 10 Correct</div>
+          <div class="lobby-desc" id="quizResultDesc">Strong grasp of PCM fundamentals.</div>
+          <button class="primary-cta" id="retakeQuizBtn">Try Another Quiz</button>
+        </div>
+      </section>
+
+      <!-- PROGRESS VIEW -->
+      <section class="view" id="view-progress">
+        <div class="prog-card">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px">
+            <span>Physics Mastery</span><span id="progPhy">0 / 12</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barPhy" style="width:0%"></div></div>
+        </div>
+        <div class="prog-card">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px">
+            <span>Chemistry Mastery</span><span id="progChe">0 / 12</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barChe" style="width:0%"></div></div>
+        </div>
+        <div class="prog-card">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px">
+            <span>Maths Mastery</span><span id="progMat">0 / 12</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barMat" style="width:0%"></div></div>
+        </div>
+
+        <div class="section-head"><span>Achievements</span></div>
+        <div class="badge-grid" id="badgeGrid"></div>
+
+        <button class="secondary-cta" id="resetDataBtn" style="color:var(--err);border-color:var(--err)">Reset All Offline Progress</button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="formulas">
+        <span class="nav-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span>
+        <span>Formulas</span>
+      </button>
+      <button class="nav-btn" data-tab="match">
+        <span class="nav-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg></span>
+        <span>Match</span>
+      </button>
+      <button class="nav-btn" data-tab="quiz">
+        <span class="nav-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+        <span>Quiz</span>
+      </button>
+      <button class="nav-btn" data-tab="progress">
+        <span class="nav-pill"><svg class="icon" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></span>
+        <span>Progress</span>
+      </button>
+    </nav>
+
+    <!-- Global Quick Search Sheet -->
+    <div class="search-sheet" id="searchSheet">
+      <div class="sheet-head">
+        <button class="icon-btn" id="closeSearchBtn" style="background:transparent">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <input class="sheet-input" id="globalSearchInput" type="text" placeholder="Search Ohm's Law, H2SO4, sin..." autocomplete="off" />
+      </div>
+      <div class="sheet-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    const FORMULAS = [
+      // Physics (12)
+      { id:'p1', subj:'Physics', name:"Ohm's Law", eq:'V = I × R', note:'Potential difference (V) = Current (A) × Resistance (Ω).', chap:'Electricity' },
+      { id:'p2', subj:'Physics', name:'Electric Power', eq:'P = V × I = I²R', note:'SI Unit: Watt (W). Energy consumed E = P × t.', chap:'Electricity' },
+      { id:'p3', subj:'Physics', name:'Mirror Formula', eq:'1/f = 1/v + 1/u', note:'f = focal length, v = image distance, u = object distance.', chap:'Light' },
+      { id:'p4', subj:'Physics', name:'Lens Formula', eq:'1/f = 1/v - 1/u', note:'Magnification m = h\'/h = v/u for spherical lenses.', chap:'Light' },
+      { id:'p5', subj:'Physics', name:'Power of a Lens', eq:'P = 1 / f (in m)', note:'SI Unit: Dioptre (D). Convex (+), Concave (-).', chap:'Light' },
+      { id:'p6', subj:'Physics', name:"Snell's Law", eq:'n = sin i / sin r', note:'Refractive index ratio of sine of incidence to refraction.', chap:'Light' },
+      { id:'p7', subj:'Physics', name:"Newton's 2nd Law", eq:'F = m × a', note:'SI Unit: Newton (N). Force = mass × acceleration.', chap:'Force' },
+      { id:'p8', subj:'Physics', name:'Kinetic Energy', eq:'KE = ½ m v²', note:'SI Unit: Joule (J). Energy due to motion.', chap:'Work & Energy' },
+      { id:'p9', subj:'Physics', name:'Potential Energy', eq:'PE = m × g × h', note:'g = 9.8 m/s² near Earth surface.', chap:'Work & Energy' },
+      { id:'p10', subj:'Physics', name:'Joule Heating', eq:'H = I² × R × t', note:'Heat generated in a resistor in time t seconds.', chap:'Electricity' },
+      { id:'p11', subj:'Physics', name:'Resistivity', eq:'R = ρ (l / A)', note:'SI Unit of resistivity ρ is ohm-metre (Ω·m).', chap:'Electricity' },
+      { id:'p12', subj:'Physics', name:'Universal Gravitation', eq:'F = G(m₁m₂)/r²', note:'G = 6.67 × 10⁻¹¹ N·m²/kg².', chap:'Gravitation' },
+
+      // Chemistry (12)
+      { id:'c1', subj:'Chemistry', name:'Water', eq:'H₂O', note:'Dihydrogen monoxide, neutral oxide (pH = 7).', chap:'Basic Compounds' },
+      { id:'c2', subj:'Chemistry', name:'Carbon Dioxide', eq:'CO₂', note:'Turns lime water milky by forming CaCO₃.', chap:'Acids & Bases' },
+      { id:'c3', subj:'Chemistry', name:'Common Salt', eq:'NaCl', note:'Sodium chloride; neutral salt from NaOH + HCl.', chap:'Salts' },
+      { id:'c4', subj:'Chemistry', name:'Sulphuric Acid', eq:'H₂SO₄', note:'Strong mineral acid used in lead-acid batteries.', chap:'Acids & Bases' },
+      { id:'c5', subj:'Chemistry', name:'Baking Soda', eq:'NaHCO₃', note:'Sodium hydrogen carbonate; mild non-corrosive base.', chap:'Salts' },
+      { id:'c6', subj:'Chemistry', name:'Washing Soda', eq:'Na₂CO₃·10H₂O', note:'Sodium carbonate decahydrate; removes water hardness.', chap:'Salts' },
+      { id:'c7', subj:'Chemistry', name:'Plaster of Paris', eq:'CaSO₄·½H₂O', note:'Calcium sulphate hemihydrate; sets into gypsum.', chap:'Salts' },
+      { id:'c8', subj:'Chemistry', name:'Bleaching Powder', eq:'CaOCl₂', note:'Calcium oxychloride; used for disinfecting water.', chap:'Salts' },
+      { id:'c9', subj:'Chemistry', name:'Slaked Lime', eq:'Ca(OH)₂', note:'Calcium hydroxide; formed when quicklime reacts with water.', chap:'Reactions' },
+      { id:'c10', subj:'Chemistry', name:'Methane', eq:'CH₄', note:'Simplest alkane (CₙH₂ₙ₊₂); main component of biogas.', chap:'Carbon' },
+      { id:'c11', subj:'Chemistry', name:'Ethanol', eq:'C₂H₅OH', note:'Alcohol functional group (-OH); reacts with Na to give H₂.', chap:'Carbon' },
+      { id:'c12', subj:'Chemistry', name:'Glucose', eq:'C₆H₁₂O₆', note:'Produced in photosynthesis; broken down in respiration.', chap:'Life Processes' },
+
+      // Maths (12)
+      { id:'m1', subj:'Maths', name:'Quadratic Formula', eq:'x = (-b ± √D) / 2a', note:'Discriminant D = b² - 4ac determines nature of roots.', chap:'Quadratics' },
+      { id:'m2', subj:'Maths', name:'Pythagoras Theorem', eq:'H² = P² + B²', note:'Applies to every right-angled triangle.', chap:'Triangles' },
+      { id:'m3', subj:'Maths', name:'Trig Identity 1', eq:'sin²θ + cos²θ = 1', note:'Fundamental trigonometric identity for all θ.', chap:'Trigonometry' },
+      { id:'m4', subj:'Maths', name:'Trig Identity 2', eq:'1 + tan²θ = sec²θ', note:'Derived by dividing sin²θ + cos²θ = 1 by cos²θ.', chap:'Trigonometry' },
+      { id:'m5', subj:'Maths', name:'AP nth Term', eq:'aₙ = a + (n - 1)d', note:'a = first term, d = common difference.', chap:'AP' },
+      { id:'m6', subj:'Maths', name:'AP Sum of n Terms', eq:'Sₙ = n/2 [2a + (n-1)d]', note:'Also written as Sₙ = n/2 (a + l).', chap:'AP' },
+      { id:'m7', subj:'Maths', name:'Distance Formula', eq:'√[(x₂-x₁)² + (y₂-y₁)²]', note:'Distance between two points in the coordinate plane.', chap:'Coordinate Geo' },
+      { id:'m8', subj:'Maths', name:'Area of Circle', eq:'A = π r²', note:'Circumference C = 2πr.', chap:'Circles' },
+      { id:'m9', subj:'Maths', name:'Volume of Cylinder', eq:'V = π r² h', note:'Curved Surface Area CSA = 2πrh.', chap:'Mensuration' },
+      { id:'m10', subj:'Maths', name:'Volume of Cone', eq:'V = ⅓ π r² h', note:'Slant height l = √(r² + h²).', chap:'Mensuration' },
+      { id:'m11', subj:'Maths', name:'Volume of Sphere', eq:'V = 4/3 π r³', note:'Total Surface Area = 4πr².', chap:'Mensuration' },
+      { id:'m12', subj:'Maths', name:'Probability', eq:'P(E) = Favourable / Total', note:'0 ≤ P(E) ≤ 1 and P(E) + P(not E) = 1.', chap:'Probability' }
+    ];
+
+    const QUIZ_BANK = [
+      { subj:'Physics', q:'What is the SI unit of electrical resistance?', opts:['Volt','Ampere','Ohm','Watt'], ans:2, exp:'Resistance R = V/I is measured in Ohms (Ω).' },
+      { subj:'Chemistry', q:'Which compound is commonly known as Baking Soda?', opts:['Na₂CO₃','NaHCO₃','CaOCl₂','CaSO₄'], ans:1, exp:'Sodium hydrogen carbonate (NaHCO₃) is baking soda.' },
+      { subj:'Maths', q:'What is the value of sin²45° + cos²45°?', opts:['0','0.5','1','2'], ans:2, exp:'By the fundamental identity, sin²θ + cos²θ = 1 for any angle θ.' },
+      { subj:'Physics', q:'A lens has a focal length of +50 cm. What is its power?', opts:['+2 D','-2 D','+0.5 D','+5 D'], ans:0, exp:'f = +0.5 m, so P = 1 / 0.5 = +2 Dioptres.' },
+      { subj:'Chemistry', q:'Which gas turns fresh lime water milky?', opts:['Oxygen','Hydrogen','Nitrogen','Carbon dioxide'], ans:3, exp:'CO₂ reacts with Ca(OH)₂ to form insoluble white CaCO₃.' },
+      { subj:'Maths', q:'For real and equal roots of ax² + bx + c = 0, discriminant D must be:', opts:['Greater than 0','Equal to 0','Less than 0','Equal to 1'], ans:1, exp:'Equal real roots occur when D = b² - 4ac = 0.' },
+      { subj:'Physics', q:'According to Joule’s Law, heat produced in a resistor is proportional to:', opts:['I','I²','1/R','1/t'], ans:1, exp:'H = I²Rt, so heat is proportional to the square of current.' },
+      { subj:'Chemistry', q:'What is the chemical formula of Plaster of Paris?', opts:['CaSO₄·2H₂O','CaSO₄·½H₂O','CaCO₃','Ca(OH)₂'], ans:1, exp:'Heating gypsum at 373 K gives CaSO₄·½H₂O (Plaster of Paris).' },
+      { subj:'Maths', q:'The volume of a cone with radius r and height h is:', opts:['πr²h','⅓πr²h','⅔πr²h','4/3πr³'], ans:1, exp:'A cone has one-third the volume of a cylinder of the same base and height.' },
+      { subj:'Physics', q:'Which mirror is used by dentists to see an enlarged image of teeth?', opts:['Plane mirror','Convex mirror','Concave mirror','Cylindrical mirror'], ans:2, exp:'Concave mirrors form a virtual, erect, magnified image when the object is within F.' }
+    ];
+
+    const BADGES = [
+      { id:'b1', name:'First Step', req:'Master 1 formula', check: s => s.mastered.length >= 1 },
+      { id:'b2', name:'Formula Scholar', req:'Master 10 formulas', check: s => s.mastered.length >= 10 },
+      { id:'b3', name:'Match Starter', req:'Complete 1 match round', check: s => s.matchPlayed >= 1 },
+      { id:'b4', name:'Speed Matcher', req:'Score 120+ in Match', check: s => s.bestMatch >= 120 },
+      { id:'b5', name:'Quiz Finisher', req:'Complete 1 quiz', check: s => s.quizTotal >= 10 },
+      { id:'b6', name:'XP Champion', req:'Reach 200+ XP', check: s => s.xp >= 200 }
+    ];
+
+    const STORE_KEY = 'pcm_pixel_m3_v2';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch(e) {}
+      return {
+        xp: 0, mastered: [], quizCorrect: 0, quizTotal: 0,
+        matchPlayed: 0, bestMatch: 0, theme: 'light', palette: 'blue', sound: true
+      };
+    }
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      renderHome();
+      renderProgress();
+    }
+
+    // Apply Theme & Palette
+    function applyAppearance() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-palette', state.palette);
+      document.getElementById('themeIcon').innerHTML = state.theme === 'dark'
+        ? '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/>'
+        : '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.p === state.palette));
+    }
+
+    document.getElementById('themeBtn').onclick = () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyAppearance(); saveState();
+    };
+    const paletteMenu = document.getElementById('paletteMenu');
+    document.getElementById('paletteBtn').onclick = (e) => {
+      e.stopPropagation();
+      paletteMenu.classList.toggle('open');
+    };
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.onclick = () => {
+        state.palette = btn.dataset.p;
+        paletteMenu.classList.remove('open');
+        applyAppearance(); saveState();
+      };
+    });
+    document.addEventListener('click', () => paletteMenu.classList.remove('open'));
+
+    // Date display
+    const now = new Date();
+    document.getElementById('todayDate').textContent = now.toLocaleDateString('en-IN', { weekday:'long', month:'short', day:'numeric' });
+
+    // Navigation (Safe: leaving Match tab stops running match timer cleanly)
+    function switchTab(tab) {
+      if (tab !== 'match' && matchInterval) {
+        stopMatchToLobby();
+      }
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    // Focus Timer (25:00)
+    let focusSec = 25 * 60, focusInt = null;
+    function updateFocusUI() {
+      const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
+      const s = String(focusSec % 60).padStart(2, '0');
+      document.getElementById('focusDisplay').textContent = `${m}:${s}`;
+    }
+    document.getElementById('focusToggleBtn').onclick = () => {
+      if (focusInt) {
+        clearInterval(focusInt); focusInt = null;
+        document.getElementById('focusBtnText').textContent = 'Start';
+        document.getElementById('focusPlayIcon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+      } else {
+        focusInt = setInterval(() => {
+          if (focusSec > 0) { focusSec--; updateFocusUI(); }
+          else { clearInterval(focusInt); focusInt = null; playTone(660, 0.25); }
+        }, 1000);
+        document.getElementById('focusBtnText').textContent = 'Pause';
+        document.getElementById('focusPlayIcon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      }
+    };
+    document.getElementById('focusResetBtn').onclick = () => {
+      clearInterval(focusInt); focusInt = null;
+      focusSec = 25 * 60; updateFocusUI();
+      document.getElementById('focusBtnText').textContent = 'Start';
+      document.getElementById('focusPlayIcon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+    };
+
+    // Home Render
+    function renderHome() {
+      const count = state.mastered.length;
+      const pct = Math.round((count / FORMULAS.length) * 100);
+      document.getElementById('glanceSub').textContent = `${count} of ${FORMULAS.length} NCERT formulas mastered`;
+      document.getElementById('goalPct').textContent = `${pct}%`;
+      const circ = 163.36;
+      document.getElementById('goalRing').style.strokeDashoffset = circ - (pct / 100) * circ;
+      document.getElementById('homeXp').textContent = state.xp;
+      document.getElementById('homeMastered').textContent = `${count}/${FORMULAS.length}`;
+      const acc = state.quizTotal ? Math.round((state.quizCorrect / state.quizTotal) * 100) : 0;
+      document.getElementById('homeAcc').textContent = `${acc}%`;
+      document.getElementById('bestMatchScore').textContent = state.bestMatch;
+    }
+
+    // Formulas Render
+    let activeFormulaSubj = 'All';
+    function openSubjectFormulas(subj) {
+      activeFormulaSubj = subj;
+      document.querySelectorAll('#formulaChips .chip').forEach(c => c.classList.toggle('active', c.dataset.subj === subj));
+      renderFormulas();
+      switchTab('formulas');
+    }
+    document.querySelectorAll('#formulaChips .chip').forEach(c => {
+      c.onclick = () => {
+        activeFormulaSubj = c.dataset.subj;
+        document.querySelectorAll('#formulaChips .chip').forEach(x => x.classList.toggle('active', x === c));
+        renderFormulas();
+      };
+    });
+
+    function formulaCardHTML(f) {
+      const done = state.mastered.includes(f.id);
+      return `
+        <div class="formula-card ${done ? 'mastered' : ''}">
+          <div class="formula-top">
+            <div class="formula-name">${f.name}</div>
+            <span class="formula-tag">${f.subj} · ${f.chap}</span>
+          </div>
+          <div class="formula-eq">${f.eq}</div>
+          <div class="formula-note">${f.note}</div>
+          <div class="formula-foot">
+            <span style="font-size:12px;color:var(--text-muted)">+10 XP on mastery</span>
+            <button class="master-btn ${done ? 'done' : ''}" onclick="toggleMaster('${f.id}')">
+              <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              ${done ? 'Mastered' : 'Mark Mastered'}
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderFormulas() {
+      const items = activeFormulaSubj === 'All' ? FORMULAS : FORMULAS.filter(f => f.subj === activeFormulaSubj);
+      document.getElementById('formulaList').innerHTML = items.map(formulaCardHTML).join('');
+    }
+
+    window.toggleMaster = function(id) {
+      const idx = state.mastered.indexOf(id);
+      if (idx === -1) { state.mastered.push(id); state.xp += 10; playTone(580, 0.12); }
+      else { state.mastered.splice(idx, 1); state.xp = Math.max(0, state.xp - 10); }
+      saveState();
+      renderFormulas();
+      if (document.getElementById('searchSheet').classList.contains('open')) renderSearchResults();
+    };
+
+    // Global Search Sheet
+    const searchSheet = document.getElementById('searchSheet');
+    const searchInput = document.getElementById('globalSearchInput');
+    document.getElementById('openSearchBtn').onclick = () => {
+      searchSheet.classList.add('open');
+      searchInput.value = '';
+      renderSearchResults();
+      setTimeout(() => searchInput.focus(), 60);
+    };
+    document.getElementById('closeSearchBtn').onclick = () => searchSheet.classList.remove('open');
+    searchInput.addEventListener('input', renderSearchResults);
+
+    function renderSearchResults() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = FORMULAS.filter(f =>
+        f.name.toLowerCase().includes(q) ||
+        f.eq.toLowerCase().includes(q) ||
+        f.note.toLowerCase().includes(q) ||
+        f.subj.toLowerCase().includes(q) ||
+        f.chap.toLowerCase().includes(q)
+      );
+      document.getElementById('searchResults').innerHTML = filtered.length
+        ? filtered.map(formulaCardHTML).join('')
+        : '<div style="text-align:center;color:var(--text-muted);padding:32px">No matching formulas found.</div>';
+    }
+
+    // Sound Synth (Web Audio API - 100% offline)
+    let audioCtx = null;
+    function playTone(freq, dur = 0.12, type = 'sine') {
+      if (!state.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+      } catch(e) {}
+    }
+
+    // ==================== MATCH GAME (WITH START BUTTON) ====================
+    let matchMode = 'Mixed';
+    let matchInterval = null;
+    let matchSeconds = 0, matchScore = 0, matchCombo = 1, matchedCount = 0;
+    let selLeft = null, selRight = null;
+
+    document.querySelectorAll('#matchChips .chip').forEach(c => {
+      c.onclick = () => {
+        matchMode = c.dataset.mode;
+        document.querySelectorAll('#matchChips .chip').forEach(x => x.classList.toggle('active', x === c));
+        document.getElementById('lobbyModeDesc').textContent =
+          `Match 6 formulas from ${matchMode === 'Mixed' ? 'Mixed PCM' : matchMode} with their correct names. Timer starts only when you press Start.`;
+        stopMatchToLobby();
+      };
+    });
+
+    function stopMatchToLobby() {
+      clearInterval(matchInterval);
+      matchInterval = null;
+      selLeft = null; selRight = null;
+      document.getElementById('matchLobby').style.display = 'block';
+      document.getElementById('matchActive').style.display = 'none';
+      document.getElementById('matchResult').style.display = 'none';
+      document.getElementById('matchTimer').textContent = '00:00';
+    }
+
+    function startMatchGame() {
+      clearInterval(matchInterval);
+      matchSeconds = 0; matchScore = 0; matchCombo = 1; matchedCount = 0;
+      selLeft = null; selRight = null;
+
+      const pool = matchMode === 'Mixed' ? [...FORMULAS] : FORMULAS.filter(f => f.subj === matchMode);
+      const chosen = pool.sort(() => Math.random() - 0.5).slice(0, 6);
+      const leftList = [...chosen].sort(() => Math.random() - 0.5);
+      const rightList = [...chosen].sort(() => Math.random() - 0.5);
+
+      document.getElementById('matchLeft').innerHTML = leftList.map(f =>
+        `<button class="match-tile eq" data-id="${f.id}">${f.eq}</button>`
+      ).join('');
+      document.getElementById('matchRight').innerHTML = rightList.map(f =>
+        `<button class="match-tile" data-id="${f.id}">${f.name}</button>`
+      ).join('');
+
+      document.querySelectorAll('#matchLeft .match-tile').forEach(btn => {
+        btn.onclick = () => selectMatchTile('left', btn);
+      });
+      document.querySelectorAll('#matchRight .match-tile').forEach(btn => {
+        btn.onclick = () => selectMatchTile('right', btn);
+      });
+
+      document.getElementById('matchScore').textContent = '0';
+      document.getElementById('matchCombo').textContent = 'x1';
+      document.getElementById('matchTimer').textContent = '00:00';
+
+      document.getElementById('matchLobby').style.display = 'none';
+      document.getElementById('matchResult').style.display = 'none';
+      document.getElementById('matchActive').style.display = 'block';
+
+      matchInterval = setInterval(() => {
+        matchSeconds++;
+        const m = String(Math.floor(matchSeconds / 60)).padStart(2, '0');
+        const s = String(matchSeconds % 60).padStart(2, '0');
+        document.getElementById('matchTimer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function selectMatchTile(side, btn) {
+      if (btn.classList.contains('matched')) return;
+      if (side === 'left') {
+        if (selLeft) selLeft.classList.remove('selected');
+        selLeft = btn; btn.classList.add('selected');
+      } else {
+        if (selRight) selRight.classList.remove('selected');
+        selRight = btn; btn.classList.add('selected');
+      }
+
+      if (selLeft && selRight) {
+        const l = selLeft, r = selRight;
+        selLeft = null; selRight = null;
+        if (l.dataset.id === r.dataset.id) {
+          l.classList.remove('selected'); r.classList.remove('selected');
+          l.classList.add('matched'); r.classList.add('matched');
+          matchScore += 20 * matchCombo;
+          matchCombo = Math.min(4, matchCombo + 1);
+          matchedCount++;
+          playTone(520 + matchedCount * 60, 0.12);
+          document.getElementById('matchScore').textContent = matchScore;
+          document.getElementById('matchCombo').textContent = 'x' + matchCombo;
+
+          if (matchedCount === 6) finishMatchGame();
+        } else {
+          l.classList.remove('selected'); r.classList.remove('selected');
+          l.classList.add('wrong'); r.classList.add('wrong');
+          matchCombo = 1;
+          document.getElementById('matchCombo').textContent = 'x1';
+          playTone(210, 0.18, 'sawtooth');
+          setTimeout(() => { l.classList.remove('wrong'); r.classList.remove('wrong'); }, 350);
+        }
+      }
+    }
+
+    function finishMatchGame() {
+      clearInterval(matchInterval); matchInterval = null;
+      const speedBonus = Math.max(10, 60 - matchSeconds);
+      const totalScore = matchScore + speedBonus;
+      const xpEarned = Math.round(totalScore / 5);
+
+      state.matchPlayed++;
+      state.bestMatch = Math.max(state.bestMatch, totalScore);
+      state.xp += xpEarned;
+      saveState();
+
+      document.getElementById('resTime').textContent = `${matchSeconds}s`;
+      document.getElementById('resScore').textContent = totalScore;
+      document.getElementById('resXp').textContent = `+${xpEarned}`;
+      document.getElementById('matchResultMsg').textContent =
+        matchSeconds <= 25 ? 'Blazing fast! Speed bonus unlocked.' : 'Clean finish! Play again to beat your time.';
+
+      document.getElementById('matchActive').style.display = 'none';
+      document.getElementById('matchResult').style.display = 'block';
+    }
+
+    document.getElementById('startMatchBtn').onclick = startMatchGame;
+    document.getElementById('playAgainMatchBtn').onclick = startMatchGame;
+    document.getElementById('exitMatchBtn').onclick = stopMatchToLobby;
+    document.getElementById('backToLobbyBtn').onclick = stopMatchToLobby;
+
+    document.getElementById('soundToggleBtn').onclick = () => {
+      state.sound = !state.sound;
+      document.getElementById('soundIcon').innerHTML = state.sound
+        ? '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>'
+        : '<path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/>';
+      saveState();
+    };
+
+    // ==================== QUIZ ====================
+    let quizQs = [], quizIdx = 0, quizScore = 0;
+
+    function startQuiz() {
+      quizQs = [...QUIZ_BANK].sort(() => Math.random() - 0.5);
+      quizIdx = 0; quizScore = 0;
+      document.getElementById('quizLobby').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizActive').style.display = 'block';
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const q = quizQs[quizIdx];
+      document.getElementById('quizCounter').textContent = `Question ${quizIdx + 1} of ${quizQs.length}`;
+      document.getElementById('quizSubjTag').textContent = q.subj;
+      document.getElementById('quizProgFill').style.width = `${((quizIdx + 1) / quizQs.length) * 100}%`;
+      document.getElementById('quizQ').textContent = q.q;
+      document.getElementById('quizExp').classList.remove('show');
+      document.getElementById('quizNextBtn').style.display = 'none';
+
+      document.getElementById('quizOpts').innerHTML = q.opts.map((o, i) =>
+        `<button class="quiz-opt" onclick="answerQuiz(${i}, this)">${o}</button>`
+      ).join('');
+    }
+
+    window.answerQuiz = function(choice, btn) {
+      const q = quizQs[quizIdx];
+      const all = document.querySelectorAll('.quiz-opt');
+      all.forEach(b => b.disabled = true);
+      if (choice === q.ans) {
+        btn.classList.add('correct'); quizScore++; playTone(620, 0.12);
+      } else {
+        btn.classList.add('wrong'); all[q.ans].classList.add('correct'); playTone(200, 0.18, 'sawtooth');
+      }
+      const exp = document.getElementById('quizExp');
+      exp.textContent = q.exp;
+      exp.classList.add('show');
+      const nxt = document.getElementById('quizNextBtn');
+      nxt.textContent = quizIdx === quizQs.length - 1 ? 'View Result' : 'Next Question';
+      nxt.style.display = 'inline-flex';
+    };
+
+    document.getElementById('quizNextBtn').onclick = () => {
+      quizIdx++;
+      if (quizIdx < quizQs.length) renderQuizQ();
+      else {
+        state.quizCorrect += quizScore;
+        state.quizTotal += quizQs.length;
+        state.xp += quizScore * 15;
+        saveState();
+        const grade = quizScore >= 9 ? 'A+' : quizScore >= 7 ? 'A' : quizScore >= 5 ? 'B+' : 'C';
+        document.getElementById('quizGrade').textContent = grade;
+        document.getElementById('quizScoreTitle').textContent = `${quizScore} / ${quizQs.length} Correct`;
+        document.getElementById('quizResultDesc').textContent = `You earned +${quizScore * 15} XP from this quiz.`;
+        document.getElementById('quizActive').style.display = 'none';
+        document.getElementById('quizResult').style.display = 'block';
+      }
+    };
+    document.getElementById('startQuizBtn').onclick = startQuiz;
+    document.getElementById('retakeQuizBtn').onclick = startQuiz;
+
+    // ==================== PROGRESS ====================
+    function renderProgress() {
+      ['Physics','Chemistry','Maths'].forEach(subj => {
+        const list = FORMULAS.filter(f => f.subj === subj);
+        const done = list.filter(f => state.mastered.includes(f.id)).length;
+        const key = subj.slice(0,3);
+        document.getElementById('prog' + key).textContent = `${done} / ${list.length}`;
+        document.getElementById('bar' + key).style.width = `${(done / list.length) * 100}%`;
+      });
+
+      document.getElementById('badgeGrid').innerHTML = BADGES.map(b => {
+        const ok = b.check(state);
+        return `
+          <div class="badge-item ${ok ? 'unlocked' : ''}">
+            <div class="badge-ico">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <div>
+              <div class="badge-name">${b.name}</div>
+              <div class="badge-req">${b.req}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('resetDataBtn').onclick = () => {
+      if (confirm('Reset all XP, mastered formulas, and scores?')) {
+        localStorage.removeItem(STORE_KEY);
+        state = loadState();
+        applyAppearance(); renderHome(); renderFormulas(); renderProgress();
+      }
+    };
+
+    // Init
+    applyAppearance();
+    renderHome();
+    renderFormulas();
+    renderProgress();
+  </script>
+</body>
+</html>
